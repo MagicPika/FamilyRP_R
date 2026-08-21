@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "dgSpecHash": "9EbJxpG+eBE=",
+  "success": true,
+  "projectFilePath": "C:\\Server\\FamilyRP\\dotnet\\resources\\NeptuneEvoSDK\\NeptuneEvoSDK.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\iammm\\.nuget\\packages\\mysqlconnector\\1.1.0\\mysqlconnector.1.1.0.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\newtonsoft.json\\12.0.3\\newtonsoft.json.12.0.3.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\stub.system.data.sqlite.core.netstandard\\1.0.115.5\\stub.system.data.sqlite.core.netstandard.1.0.115.5.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\system.data.sqlite.core\\1.0.115.5\\system.data.sqlite.core.1.0.115.5.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\3.1.0\\microsoft.windowsdesktop.app.ref.3.1.0.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\microsoft.netcore.app.ref\\3.1.0\\microsoft.netcore.app.ref.3.1.0.nupkg.sha512",
+    "C:\\Users\\iammm\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\3.1.10\\microsoft.aspnetcore.app.ref.3.1.10.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "У пакета \"Newtonsoft.Json\" 12.0.3 есть известная уязвимость https://github.com/advisories/GHSA-5crp-9r3c-p9vr (уровень серьезности: высокий уровень)",
+      "projectPath": "C:\\Server\\FamilyRP\\dotnet\\resources\\NeptuneEvoSDK\\NeptuneEvoSDK.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Server\\FamilyRP\\dotnet\\resources\\NeptuneEvoSDK\\NeptuneEvoSDK.csproj",
+      "libraryId": "Newtonsoft.Json",
+      "targetGraphs": [
+        "netcoreapp3.1"
+      ]
+    }
+  ]
+}

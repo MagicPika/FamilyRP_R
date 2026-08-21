@@ -1,0 +1,199 @@
+#autoshop
+	position: absolute 
+	top: 0 
+	left: 0 
+	width: 100% 
+	height: 100% 
+	letter-spacing: 0 
+	background: radial-gradient(50% 88.89% at 50% 50%, rgba(22, 21, 35, 0.2) 0%, rgba(22, 21, 35, 0.85) 100%) 
+	background-color: rgba(22,21,35,0.96) 
+	font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', Arial, sans-serif 
+	color: #f2f2f2 
+
+// Улучшение читаемости текста и шрифтов для всех основных блоков
+.autoshop_left, .autoshop_right, .autoshop_left_models, .autoshop_left_marks, .autoshop_right_btns_btn, .autoshop_modal_block
+	font-family: inherit
+	color: #f2f2f2
+
+.autoshop_left_models_item, .autoshop_left_marks_item, .autoshop_right_btns_btn, .autoshop_modal_block
+	background: rgba(22,21,35,0.92)
+
+.autoshop_left_models_item.active, .autoshop_left_models_item:hover, .autoshop_left_marks_item.active, .autoshop_left_marks_item:hover
+	background: #438cef !important
+	color: #fff !important
+
+.autoshop_left_models_item_name, .autoshop_left_models_item_price
+	color: #f2f2f2
+	font-family: inherit
+	font-size: 0.95vw
+	font-weight: 500
+
+.autoshop_right_title, .autoshop_left_title
+	font-size: 1.5vw
+	font-weight: 700
+	color: #f2f2f2
+	font-family: inherit
+	text-shadow: 0 2px 8px #00000080
+	margin-bottom: 0.7vw
+
+.autoshop_right_desc
+	color: #d0d0d0
+	font-family: inherit
+	font-size: 1vw
+	font-weight: 400
+	margin-bottom: 1vw
+
+.autoshop_right_chars_item
+	color: #e0e0e0
+	font-family: inherit
+	font-size: 0.95vw
+	font-weight: 400
+	margin-bottom: 0.3vw
+	
+.autoshop_left 
+	position: absolute 
+	top: 5% 
+	left: 1vw 
+	width: 25vw 
+	height: 90% 
+.autoshop_left_title 
+	position: absolute 
+	left: 50% 
+	transform: translate(-50%,0) 
+	top: 2vw 
+	font-size: 1vw 
+	text-shadow: 0 0 .5vw #00000050 
+	font-weight: 500 
+.autoshop_left_marks 
+	position: absolute 
+	left: 0 
+	width: 5vw 
+	height: 100% 
+.autoshop_left_marks_item 
+	position: relative 
+	width: 4vw 
+	height: 4vw 
+	border-radius: .5vw 
+	margin-top: .5vw 
+	top: -.5vw 
+	transition: background .1s 
+	background: rgba(22,21,35) 
+	&.active 
+		border-color: #1a73e8 
+.autoshop_left_models 
+	position: absolute 
+	left: 5vw 
+	top: 3vw 
+	width: 20vw 
+	overflow-x: hidden 
+	overflow-y: scroll 
+	height: 90% 
+.autoshop_left_models_item 
+	position: relative 
+	width: 100% 
+	height: 3vw 
+	border-radius: .3vw 
+	margin-top: .2vw 
+	transition: background .1s 
+	top: -0.2vw 
+	background: rgba(22,21,35) 
+	&:hover 
+		background: rgba(255,255,255,0.05) 
+	&.active 
+		background: #438cef 
+.autoshop_left_models_item_name 
+	position: absolute 
+	top: 50% 
+	font-size: .6vw 
+	transform: translate(0,-50%) 
+	left: .5vw 
+.autoshop_left_models_item_price 
+	position: absolute 
+	top: 50% 
+	font-size: .6vw 
+	transform: translate(0,-50%) 
+	right: .5vw 
+.autoshop_right 
+	position: absolute 
+	top: 50% 
+	width: 30vw 
+	right: 1vw 
+	transform: translate(0,-50%) 
+.autoshop_right_title 
+	width: auto 
+	float: right 
+	height: 1.5vw 
+	line-height: 1.5vw 
+	text-align: right 
+	display: flex 
+.autoshop_right_desc 
+	position: relative 
+	margin-top: .5vw 
+	opacity: .9 
+	min-height: 1.2vw 
+	min-width: 10vw 
+	text-shadow: 0 0 .3vw #00000050 
+	font-weight: 300 
+	float: right 
+	text-align: right 
+	font-size: .7vw 
+.autoshop_right_chars 
+	position: relative 
+	float: right 
+	width: 20vw 
+	height: 2vw 
+	margin-top: 1vw 
+	text-align: right 
+.autoshop_right_chars_item 
+	font-size: .8vw 
+	opacity: .7 
+	text-shadow: 0 0 .3vw #00000050 
+	font-weight: 500 
+.autoshop_right_colors 
+	position: relative 
+	width: auto 
+	margin-top: 1vw 
+	float: right 
+	text-align: right 
+.autoshop_right_colors_title 
+	font-size: .8vw 
+	opacity: .7 
+	text-shadow: 0 0 .3vw #00000050 
+	font-weight: 500 
+.autoshop_right_colors_list 
+	position: relative 
+	height: 1.75vw 
+	width: 16vw 
+	margin-top: .5vw 
+	display: flex 
+.autoshop_right_colors_item 
+	width: 28px 
+	height: 28px 
+	border-radius: 4px 
+	cursor: pointer 
+	border: 1px solid rgba(255,255,255,0.1) 
+	&.active 
+		border: 2px solid #1a73e8 
+.autoshop_right_btns 
+	position: relative 
+	height: 3vw 
+	width: auto 
+	float: right 
+	margin-top: 2vw 
+	display: flex 
+.autoshop_right_btns_btn 
+	padding-left: 1.4vw 
+	line-height: 3vw 
+	font-size: .65vw 
+	margin-left: .25vw 
+	transition: background .2s 
+	padding-right: 1.4vw 
+	background: rgba(22,21,35) 
+	&:hover 
+		background: #438cef 
+		color: #fff 
+	&.buy 
+		background: #438cef 
+		color: #fff 
+		&:hover 
+			background: #1a73e8

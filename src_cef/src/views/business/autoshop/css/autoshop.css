@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Uni+Neue:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import "../../../assets/css/main.sass";
+
+
+
+/* ====== ОБЩИЙ КОНТЕЙНЕР ====== */
+.autoshop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: white;
+    font-family: "UniNeue", sans-serif;
+    font-style: normal;
+    font-weight: bold;
+    background: radial-gradient(50% 88.89% at 50% 50%, rgba(22, 21, 35, 0) 0%, rgba(22, 21, 35, 0.25) 100%);
+    background-color: rgba(22,21,35,.10);
+}
+
+/* ====== ЛЕВАЯ ПАНЕЛЬ ====== */
+.autoshop_left {
+    position: absolute;
+    top: 5%;
+    left: 1vw;
+    width: 25vw;
+    height: 90%;
+}
+
+.autoshop_left_marks {
+    display: flex;
+    gap: 12px;
+}
+
+.brand-column {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+/* кнопка бренда */
+.autoshop_left_marks_block {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: rgba(22,21,35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.autoshop_left_marks_block.active,
+.autoshop_left_marks_block:hover {
+    background: #438cef;
+}
+
+.autoshop_left_marks_block img {
+    width: 70%;
+    height: auto;
+}
+
+/* ====== СПИСОК МАШИН ====== */
+.autoshop_left_models {
+    width: 20vw;
+    max-height: 90%;
+    overflow:auto; /* скрываем системный скролл */
+    margin-top: 1vw;
+    position: relative;
+}
+
+.autoshop_left_models_inner {
+    overflow-y: scroll; /* включаем скролл */
+    max-height: 100%;
+    height: 100%;
+    padding-right: 0.5vw;
+}
+
+/* кастомный scrollbar */
+.autoshop_left_models_inner::-webkit-scrollbar {
+    width: 3px;
+}
+
+.autoshop_left_models_inner::-webkit-scrollbar-track {
+    background: #131924;
+    border-radius: 10px;
+}
+
+.autoshop_left_models_inner::-webkit-scrollbar-thumb {
+    background: white;
+    border-radius: 10px;
+}
+
+.autoshop_left_models_block {
+    position: relative;
+    width: 100%;
+    height: 3vw;
+    border-radius: 0.3vw;
+    margin-top: 0.2vw;
+    transition: background 0.1s;
+    background: rgba(22,21,35,1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5vw;
+}
+
+.autoshop_left_models_block.active {
+    background: #438cef;
+}
+
+.autoshop_left_models_block p,
+.autoshop_left_models_block a {
+    font-size: 0.6vw;
+    color: #fff;
+}
+.autoshop_left_models_block:hover {
+    background: #438cef;
+    cursor: pointer;
+}
+
+.autoshop_right {
+ position: absolute;
+    top: 50%;
+    right: 1vw;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(1,22,39,0.8);
+    border-radius: 6px;
+    padding: 2vw 1vw;
+    width: 20vw;
+    height: max-content;
+    box-sizing: border-box;
+}
+/* Изображение машины */
+.autoshop_right_image {
+    width: 100%;
+    height: auto;
+    max-height: 40%;
+    margin-bottom: 1.5vw;
+    object-fit: contain;
+}
+
+/* Заголовок */
+.autoshop_right_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin-bottom: 1.5vw;
+    color: white;
+}
+
+.autoshop_right_nameauto {
+    font-size: 1.8vw;
+    font-weight: bold;
+}
+
+.autoshop-racing.logo {
+    font-size: 2.5vw;
+}
+
+.autoshop-invslots.logo {
+    font-size: 1.5vw;
+}
+
+.autoshop-mouse.logo {
+    font-size: 1.5vw;
+}
+
+.autoshop-money.logo {
+    font-size: 1.5vw;
+}
+
+.autoshop-seat.logo {
+    font-size: 1.5vw;
+}
+
+.autoshop-boost.logo {
+    font-size: 1.5vw;
+}
+
+.autoshop-speed.logo {
+    font-size: 1.5vw;
+}
+/* Описание */
+.autoshop_right_description {
+    width: 90%;
+    font-size: 0.9vw;
+    margin-bottom: 1vw;
+    color: #C1C1C1;
+    line-height: 1.3;
+}
+
+.autoshop_right_description span {
+    color: white;
+}
+
+
+
+/* Характеристики */
+.autoshop_right_details p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85vw;
+    margin: 0.3vw 0;
+    opacity: 0.85;
+}
+
+.autoshop_right_details b {
+    color: white;
+}
+
+/* Цвета */
+.autoshop_right_colors {
+    width: 90%;
+    margin-top: 1vw;
+}
+
+.autoshop_right_colors p {
+    font-size: 0.85vw;
+    margin-bottom: 0.5vw;
+    color: white;
+}
+
+.autoshop_right_colors_list {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.6vw;
+}
+
+.autoshop_right_colors_list_cyl {
+    width: 1.75vw;
+    height: 1.75vw;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+}
+
+.autoshop_right_colors_list_cyl_selected::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.6vw;
+    height: 0.6vw;
+    border-radius: 50%;
+    background: white;
+    transform: translate(-50%, -50%);
+}
+
+/* Кнопки тест-драйв и купить */
+.autoshop_right_btns {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    margin-top: 2vw;
+    width: 90%;
+}
+
+.autoshop_right_btns_btn {
+    width: 100%;
+    height: 3.2vw;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    background: rgba(22,21,35,0.9);
+    color: #fff;
+    font-size: 1vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.autoshop_right_btns_btn:hover {
+    opacity: 0.8;
+}
+
+.autoshop_right_btns_btn.buy {
+    background: #438cef;
+    color: #fff;
+}
+
+.autoshop_right_btns_btn.buy:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Кнопки внизу (покупка и выход) */
+
+
+.autoshop_right_footer_button {
+     width: calc(335 / 1920 * 100vw); /* ширина масштабируется по ширине экрана */
+    height: calc(55 / 1920 * 100vw); /* высота масштабируется пропорционально */
+    border: 0;
+    background: white;
+    /* background: linear-gradient(0deg, #27AE60, #27AE60), rgba(27, 30, 40, 0.1); */
+    box-sizing: border-box;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: black;
+    font-family: "UniNeue", sans-serif;
+    font-style: normal;
+    font-weight: bold;
+    margin-right: calc(26 / 1920 * 100vw); /* адаптивный margin */
+    transition: background 0.25s linear;
+}
+
+.autoshop_right_footer_button:nth-child(2) {
+     background: #D1A92C;
+    color: white;
+}
+
+.autoshop_right_footer_button:last-child {
+    background: #E74040;
+    margin-right: 0;
+    color: white;
+}
+
+.autoshop_right_footer_button:hover {
+    opacity: 0.8;
+}

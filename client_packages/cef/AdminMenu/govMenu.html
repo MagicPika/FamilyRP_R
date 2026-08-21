@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Гос. Новости</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6 bg-gray-100">
+
+<div class="w-full max-w-2xl bg-white shadow-xl rounded-2xl p-6 border border-gray-300">
+    <div class="flex justify-center mb-2">
+        <img id="govLogo" src="images/gov_logos/Org.png" alt="Эмблема" class="w-20 h-20">
+    </div>
+
+    <p id="govRank" class="text-center text-gray-700 mb-4 font-semibold"></p>
+
+    <h1 class="text-2xl font-bold text-center text-blue-900 mb-6 uppercase tracking-wide">
+        Государственные Новости
+    </h1>
+
+    <div class="space-y-5">
+        <div class="flex flex-col gap-4">
+            <input type="text" id="govMessage1" placeholder="Введите первую строку..." class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"/>
+            <input type="text" id="govMessage2" placeholder="Введите вторую строку..." class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"/>
+        </div>
+
+        <div class="flex gap-4 mt-4">
+            <div onclick="submitMessage()" class="flex-1 bg-blue-900 text-white text-center font-semibold py-3 rounded-xl shadow-md cursor-pointer hover:bg-blue-800 transition">
+                Отправить
+            </div>
+            <div onclick="closeMenu()" class="flex-1 bg-gray-300 text-gray-800 text-center font-semibold py-3 rounded-xl shadow-md cursor-pointer hover:bg-gray-400 transition">
+                Закрыть
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Обновление данных о фракции
+    mp.events.add("setGovData", (structure, rank, iconPath) => {
+        const logo = document.getElementById("govLogo");
+        const rankLabel = document.getElementById("govRank");
+        if(logo) logo.src = iconPath;
+        if(rankLabel) rankLabel.textContent = `${structure.toUpperCase()} — ${rank}`;
+    });
+
+    function submitMessage() {
+        const msg1 = document.getElementById("govMessage1").value.trim();
+        const msg2 = document.getElementById("govMessage2").value.trim();
+        if(msg1 === "" || msg2 === "") return mp.trigger("showNotification","Все поля должны быть заполнены!");
+        mp.trigger("submitGovMessage", msg1, msg2);
+    }
+
+    function closeMenu() {
+        mp.trigger("closeGovMenu");
+    }
+</script>
+</body>
+</html>

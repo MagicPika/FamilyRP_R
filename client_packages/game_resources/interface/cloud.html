@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf8">
+    <meta name="viewport" content="width=device-width">
+
+    <script>
+        const onLoadRes = (type, url, success, fail) => {
+            const el = document.createElement(type === 'js' ? 'script' : 'link');
+
+            if (type === 'js') {
+                el.src = url;
+                el.type = "application/javascript";
+            } else {
+                el.href = url;
+                el.rel = "stylesheet";
+                el.type = "text/css";
+            }
+
+            el.onload = () => success && success(url);
+            el.onerror = () => fail && fail(url);
+
+            document.head.appendChild(el);
+        }
+
+        // Универсальная функция загрузки массива файлов с fallback на локальные версии
+        const loadFiles = (files, callback) => {
+            let loadedCount = 0;
+
+            files.forEach(file => {
+                const { type, cdnUrls, localUrl } = file;
+
+                let index = 0;
+
+                const tryNext = () => {
+                    if (index < cdnUrls.length) {
+                        const url = cdnUrls[index];
+                        index++;
+                        onLoadRes(type, url,
+                            (urlLoaded) => {
+                                console.log(`${type.toUpperCase()} loaded from ${urlLoaded}`);
+                                checkAll();
+                            },
+                            () => {
+                                console.warn(`${type.toUpperCase()} failed from ${url}, trying next`);
+                                tryNext();
+                            }
+                        );
+                    } else {
+                        // Локальная попытка
+                        onLoadRes(type, localUrl,
+                            (urlLoaded) => {
+                                console.log(`${type.toUpperCase()} loaded locally from ${urlLoaded}`);
+                                checkAll();
+                            },
+                            () => {
+                                console.error(`${type.toUpperCase()} failed to load locally from ${localUrl}`);
+                                checkAll();
+                            }
+                        );
+                    }
+                }
+
+                const checkAll = () => {
+                    loadedCount++;
+                    if (loadedCount === files.length) {
+                        callback && callback();
+                    }
+                }
+
+                tryNext();
+            });
+        }
+
+        // Пример массива файлов
+        const filesToLoad = [
+            {
+                type: 'css',
+                cdnUrls: [
+                    "https://cdn-ra3.ragemp.pro/build/bundle.css",
+                    "https://global-cdn.example.com/build/bundle.css"
+                ],
+                localUrl: "./build/bundle.css"
+            },
+            {
+                type: 'js',
+                cdnUrls: [
+                    "https://cdn-ra3.ragemp.pro/build/bundle.js",
+                    "https://global-cdn.example.com/build/bundle.js"
+                ],
+                localUrl: "./build/bundle.js"
+            },
+            // Можно добавлять сколько угодно файлов
+        ];
+
+        loadFiles(filesToLoad, () => {
+            console.log("Все ресурсы загружены!");
+            // Можно задать document.cloud для JS
+            document.cloud = "./cloud/"; // или изменить на CDN если нужен
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>

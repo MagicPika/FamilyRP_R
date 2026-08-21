@@ -1,0 +1,1 @@
+SELECT * FROM `businesses` LIMIT 1000

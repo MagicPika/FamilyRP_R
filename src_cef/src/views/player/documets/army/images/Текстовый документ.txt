@@ -1,0 +1,1 @@
+src={gender === "male" ? Male : Female} width="140" height="172" alt="avatar"/>

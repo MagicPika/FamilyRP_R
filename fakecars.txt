@@ -1,0 +1,1 @@
+﻿{"Model":2611638396,"Position":{"x":-456.3359,"y":5924.5713,"z":32.164963},"Rotation":145.05075,"Color1":134,"Color2":134,"PlateNumber":"WORK"}
